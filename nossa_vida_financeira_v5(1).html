@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Nossa Vida Financeira</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#1a2540;--line:#26334e;--text:#eef3ff;--muted:#94a3bd;--green:#35d39a;--red:#ff7185;--blue:#7aa7ff;--gold:#f5c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442 0,#0b1020 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:650}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(420px,100%);background:#131b2e;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 24px 70px #0007}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#35d39a,#4f8cff);display:grid;place-items:center;font-size:23px}
+h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 14px}p{line-height:1.5}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.primary{background:linear-gradient(100deg,#35d39a,#32b9b1);color:#07151a}.secondary{background:#263653;color:var(--text)}.danger{background:#482331;color:#ffb2bd}.full{width:100%}
+.demo-users{display:flex;gap:8px;margin-top:14px}.demo-users button{flex:1;font-size:12px;padding:9px}
+header{position:sticky;top:0;z-index:5;background:#0b1020eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.top{max-width:1160px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top .logo{margin:0}.top h1{font-size:17px}.top .logo-icon{width:38px;height:38px;font-size:19px}
+main{max-width:1160px;margin:26px auto;padding:0 20px 60px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}.welcome h2{font-size:23px;margin:0 0 5px}.month{max-width:180px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.card,.panel{background:linear-gradient(145deg,#17223a,#111a2d);border:1px solid var(--line);border-radius:18px;padding:18px}.card .label{font-size:12px;color:var(--muted)}.amount{font-size:24px;font-weight:750;margin-top:8px;letter-spacing:-.5px}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.panel{margin-bottom:15px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h2{margin:0}
+.chart-area{display:flex;gap:22px;align-items:center;min-height:205px}.donut{width:170px;height:170px;border-radius:50%;position:relative;flex:none;background:conic-gradient(#35d39a 0 30%,#7aa7ff 30% 52%,#f5c66b 52% 70%,#bb91ff 70% 86%,#ff7185 86% 100%)}
+.donut:after{content:"";position:absolute;inset:27px;background:#141e32;border-radius:50%}.donut-center{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--muted)}.donut-center strong{font-size:17px;color:var(--text)}
+.legend{display:grid;gap:10px;width:100%}.legend-row{display:flex;justify-content:space-between;gap:12px;font-size:13px}.legend-name{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.bar-row{margin:14px 0}.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.bar-track{height:9px;background:#26334e;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#35d39a,#7aa7ff)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:13px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}td:last-child,th:last-child{text-align:right}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#263653;color:#b9c9e8;font-size:11px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(480px,100%);background:#131b2e;border:1px solid var(--line);border-radius:20px;padding:22px;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}
+.notice{background:#172b36;border:1px solid #245446;color:#b7f5dd;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.chart-area{justify-content:center}}
+@media(max-width:480px){main{padding:0 13px 40px;margin-top:18px}.top{padding:12px 14px}.welcome{align-items:start;flex-direction:column}.month{max-width:none;width:100%}.card{padding:14px}.amount{font-size:21px}.chart-area{flex-direction:column}.legend{max-width:300px}.actions button{flex:1}}
+
+/* Ajustes responsivos: mantém cabeçalho e conteúdo na mesma largura */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+header, .top, main { width:100%; max-width:1160px; }
+header { max-width:none; }
+.top { min-width:0; }
+.top .logo { min-width:0; }
+.top .logo > div:last-child { min-width:0; }
+.top h1 { overflow-wrap:anywhere; }
+.grid, .grid > div, .panel { min-width:0; }
+.chart-area { min-width:0; }
+.legend { min-width:0; }
+@media(max-width:850px) {
+  .chart-area { flex-direction:column; justify-content:center; gap:16px; }
+  .legend { width:100%; max-width:100%; }
+  .donut { width:160px; height:160px; }
+  .top { padding-left:16px; padding-right:16px; }
+}
+@media(max-width:480px) {
+  .top { flex-wrap:wrap; }
+  .top .actions { margin-left:auto; }
+  .top .logo-icon { flex:none; }
+  main { width:100%; }
+}
+
+
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#263653;border:1px solid #405273;display:inline-grid;place-items:center;font-weight:700;color:#dce8ff;flex:none}
+.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.icon-btn{position:relative;background:#263653;color:var(--text);padding:9px 11px}.badge-count{position:absolute;top:-5px;right:-5px;background:var(--red);color:#210811;border-radius:99px;min-width:18px;height:18px;padding:0 5px;font-size:10px;display:grid;place-items:center}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profile-preview{display:flex;align-items:center;gap:12px;margin:10px 0 18px}.profile-preview .avatar{width:64px;height:64px;font-size:22px}
+.insight{background:#101b30;border:1px solid #30415f;border-radius:13px;padding:13px;margin:10px 0}.insight strong{color:var(--green)}.insight-list{display:grid;gap:9px}.insight-item{display:flex;justify-content:space-between;gap:12px;font-size:13px}.insight-tip{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}\n.activity{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}.activity:last-child{border-bottom:0}.activity-icon{width:34px;height:34px;border-radius:11px;background:#263653;display:grid;place-items:center;flex:none}.activity strong{font-size:13px}.activity .small{margin-top:4px}
+@media(max-width:520px){.settings-grid{grid-template-columns:1fr}.header-tools{justify-content:flex-end}.top{align-items:flex-start}}
+@media print{header,.actions,button,.login-wrap{display:none!important}body{background:white;color:black}.panel,.card{break-inside:avoid;background:white;color:black;border:1px solid #aaa}main{max-width:none}.small,.muted{color:#333}}\n</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <div class="login">
+  <div class="logo"><div class="logo-icon">↗</div><div><h1>Nossa Vida Financeira</h1><div class="small">CONTROLE FINANCEIRO DO CASAL</div></div></div>
+  <p class="muted">Entrem para acompanhar receitas, despesas e o saldo de vocês.</p>
+  <div class="field"><label for="username">Quem está entrando?</label><select id="username"><option value="Gabriel">Gabriel</option><option value="Joyce">Joyce</option></select></div>
+  <div class="field"><label for="password">Senha de demonstração</label><input id="password" type="password" placeholder="Digite a senha" value="1234"></div>
+  <button class="primary full" onclick="login()">Entrar no painel</button>
+  <div class="demo-users"><button class="secondary" onclick="quickLogin('Gabriel')">Entrar como Gabriel</button><button class="secondary" onclick="quickLogin('Joyce')">Entrar como Joyce</button></div>
+  <div class="notice">Versão local de teste: Gabriel e Joyce têm perfis separados, mas os dados ficam neste navegador e ainda não são sincronizados entre celulares.</div>
+ </div>
+</section>
+<div id="app" class="hidden">
+<header><div class="top"><div class="logo"><div class="logo-icon">↗</div><div><h1>Nossa Vida Financeira</h1><div class="small">PAINEL DO CASAL</div></div></div><div class="header-tools"><img id="headerAvatar" class="avatar" alt="Foto do perfil" src="" /><span id="userTag" class="pill"></span><button class="icon-btn" onclick="openNotifications()" aria-label="Notificações">♧<span id="notificationBadge" class="badge-count hidden">0</span></button><button class="secondary" onclick="openSettings()">⚙ Perfil</button><button class="secondary" onclick="logout()">Sair</button></div></div></header>
+<main>
+ <div class="welcome"><div><h2>Visão geral</h2><div class="muted small">As finanças de vocês em um só lugar.</div></div><input class="month" id="monthFilter" type="month" onchange="render()"></div>
+ <section class="cards">
+  <div class="card"><div class="label">Receita do casal</div><div class="amount green" id="incomeTotal">R$ 0,00</div><div class="small">Orçamento compartilhado</div></div>
+  <div class="card"><div class="label">Despesas do mês</div><div class="amount red" id="expenseTotal">R$ 0,00</div><div class="small">Despesas do casal</div></div>
+  <div class="card"><div class="label">Saldo do casal</div><div class="amount" id="balanceTotal">R$ 0,00</div><div class="small">Receitas menos despesas</div></div>
+  <div class="card"><div class="label">Economia do mês</div><div class="amount blue" id="savingRate">0%</div><div class="small">Percentual da receita</div></div>
+ </section>
+ <div class="actions" style="margin-bottom:16px"><button class="primary" onclick="openModal('income')">＋ Adicionar receita</button><button class="secondary" onclick="openModal('expense')">＋ Adicionar despesa</button></div>
+ <section class="grid">
+  <div>
+   <div class="panel"><div class="panel-head"><h2>Onde estamos gastando?</h2><span class="pill">Por categoria</span></div><div class="chart-area"><div class="donut" id="donut"><div class="donut-center"><strong id="donutTotal">R$ 0</strong>despesas</div></div><div class="legend" id="legend"><div class="empty">Adicione despesas para ver o gráfico.</div></div></div></div>
+   <div class="panel"><div class="panel-head"><h2>Despesas por categoria</h2></div><div id="bars"><div class="empty">Ainda não há despesas neste mês.</div></div></div>\n    <div class="panel"><div class="panel-head"><h2>Dicas para economizar</h2><span class="pill">Análise do mês</span></div><div id="spendingInsights"><div class="empty">Adicione despesas para receber dicas.</div></div></div>
+  </div>
+  <div>
+   <div class="panel"><div class="panel-head"><h2>Receita de cada um</h2></div><div id="people"></div></div>
+   <div class="panel"><div class="panel-head"><h2>Últimos lançamentos</h2><button class="secondary" onclick="clearMonth()" style="font-size:11px;padding:7px 9px">Limpar mês</button></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Responsável</th><th>Valor</th></tr></thead><tbody id="transactions"></tbody></table></div></div>
+  </div>
+ </section>
+
+ <section class="grid" style="margin-top:14px">
+  <div class="panel"><div class="panel-head"><h2>Notificações recentes</h2><button class="secondary" onclick="openNotifications()" style="font-size:11px;padding:7px 9px">Ver todas</button></div><div id="recentNotifications"><div class="empty">Os lançamentos da outra pessoa neste mesmo navegador aparecerão aqui.</div></div></div>
+  <div class="panel"><div class="panel-head"><h2>Seu perfil</h2><button class="secondary" onclick="openSettings()" style="font-size:11px;padding:7px 9px">Configurar</button></div><div class="profile-preview"><div id="profileAvatar" class="avatar">G</div><div><strong id="profileNameDisplay">Gabriel</strong><div class="small">Configuração individual</div></div></div><div class="small">Edite seu nome, foto e senha nas configurações.</div></div>
+ </section>
+ 
+<section class="panel" style="margin-top:16px">
+ <div class="panel-head"><h2>Central financeira do casal</h2><span class="pill">Novas ferramentas</span></div>
+ <div class="actions">
+  <button class="secondary" onclick="showFinanceSection('budget')">Orçamento</button>
+  <button class="secondary" onclick="showFinanceSection('bills')">Contas a pagar</button>
+  <button class="secondary" onclick="showFinanceSection('cards')">Cartões</button>
+  <button class="secondary" onclick="showFinanceSection('goals')">Metas</button>
+  <button class="secondary" onclick="showFinanceSection('savings')">Cofrinhos e reservas</button>
+  <button class="secondary" onclick="showFinanceSection('calendar')">Calendário</button>
+  <button class="secondary" onclick="showFinanceSection('compare')">Comparar meses</button>
+  <button class="secondary" onclick="showFinanceSection('installments')">Parcelamentos</button>
+  <button class="secondary" onclick="showFinanceSection('backup')">Backup e relatórios</button>
+ </div>
+ <div id="financeFeatureArea" style="margin-top:16px">
+  <div class="empty">Escolha uma ferramenta acima para administrar o orçamento de vocês.</div>
+ </div>
+</section>
+<div class="panel">
+ <div class="panel-head"><h2>Sincronização entre celulares</h2><span class="pill">Configuração necessária</span></div>
+ <p class="small">Os dados desta versão ficam salvos no navegador deste aparelho. Para sincronizar Gabriel e Joyce em celulares diferentes, é necessário conectar o site a um banco de dados online com autenticação. Esta versão já inclui backup e restauração para transportar os dados manualmente.</p>
+ <div class="notice">Não é possível ativar sincronização real entre celulares apenas com este arquivo HTML. Não coloque senhas ou dados bancários reais nesta versão local.</div>
+</div>
+<footer>Versão local • Faça backups periódicos. A sincronização online depende de configurar um servidor seguro.</footer>
+</main>
+</div>
+<div id="modal" class="modal-back hidden"><div class="modal">
+ <div class="modal-head"><h2 id="modalTitle">Novo lançamento</h2><button class="secondary" onclick="closeModal()">✕</button></div>
+ <div class="field"><label>Tipo</label><select id="type" onchange="updateCategories()"><option value="expense">Despesa</option><option value="income">Receita</option></select></div>
+ <div class="field"><label>Descrição</label><select id="descriptionPreset" onchange="chooseDescriptionPreset()"><option value="">Escolha uma opção pronta...</option></select><input id="description" placeholder="Ou digite sua própria descrição" autocomplete="off" style="margin-top:8px"><div class="small">Selecione uma sugestão acima ou digite livremente aqui.</div></div>
+ <div class="field"><label>Valor (R$)</label><input id="value" type="number" min="0.01" step="0.01" placeholder="0,00"></div>
+ <div class="field"><label>Categoria</label><select id="category" onchange="updateDescriptionOptions()"></select></div>
+ <div class="field"><label>Quem fez o lançamento?</label><select id="person"><option value="Gabriel">Gabriel</option><option value="Joyce">Joyce</option></select><div class="small">Todas as receitas e despesas entram no financeiro compartilhado do casal. Este campo serve apenas para identificar quem cadastrou.</div></div>
+ <div class="field"><label>Data</label><input id="date" type="date"></div>
+ <div class="field" id="installmentField"><label>Parcela (opcional)</label><input id="installment" placeholder="Ex.: 3/10 ou geladeira - parcela 3"></div>
+ <button class="primary full" onclick="saveTransaction()">Salvar lançamento</button>
+</div></div>
+<div id="settingsModal" class="modal-back hidden"><div class="modal">
+ <div class="modal-head"><h2>Configurações do perfil</h2><button class="secondary" onclick="closeSettings()">✕</button></div>
+ <div class="profile-preview"><img id="settingsAvatar" class="avatar" alt="Foto do perfil" src=""><div><strong id="settingsCurrentName">Gabriel</strong><div class="small">Sua conta neste navegador</div></div></div>
+ <div class="field"><label>Foto do perfil</label><input id="photoInput" type="file" accept="image/*" onchange="previewPhoto(event)"></div>
+ <div class="field"><label>Nome do perfil</label><input id="profileNameInput" maxlength="35" placeholder="Seu nome"></div>
+ <div class="field"><label>Nova senha</label><input id="newPassword" type="password" placeholder="Deixe vazio para manter a atual"></div>
+ <div class="field"><label>Confirmar nova senha</label><input id="confirmPassword" type="password" placeholder="Repita a nova senha"></div>
+ <button class="primary full" onclick="saveProfile()">Salvar alterações</button>
+ <div class="notice">Gabriel e Joyce têm nome, foto e senha separados. As movimentações financeiras continuam em um único orçamento compartilhado. Nesta versão de teste, os dados ficam neste navegador; não use uma senha importante.</div>
+</div></div>
+<div id="notificationsModal" class="modal-back hidden"><div class="modal">
+ <div class="modal-head"><h2>Notificações</h2><button class="secondary" onclick="closeNotifications()">✕</button></div>
+ <p class="small">Acompanhe receitas e despesas adicionadas pela outra pessoa.</p>
+ <div class="field"><label><input id="notifyIncome" type="checkbox" style="width:auto;margin-right:8px">Avisar quando a outra pessoa cadastrar uma receita</label></div>
+ <div class="field"><label><input id="notifyExpense" type="checkbox" style="width:auto;margin-right:8px">Avisar quando a outra pessoa cadastrar uma despesa</label></div>
+ <div class="actions" style="margin:12px 0"><button class="secondary" onclick="saveNotificationPrefs()">Salvar preferências</button><button class="secondary" onclick="enableBrowserNotifications()">Ativar avisos no celular</button><button class="secondary" onclick="markNotificationsRead()">Marcar tudo como lido</button></div><div id="browserNotificationStatus" class="small"></div>
+ <div id="notificationList"></div>
+ <div class="notice">Os avisos internos e as notificações do navegador funcionam neste aparelho. Para Gabriel e Joyce receberem alertas um do outro em celulares diferentes, o site precisará ser publicado com login real, banco de dados e notificações push. O WhatsApp pessoal não permite disparos automáticos confiáveis por um HTML local; para automação seria necessário integrar um serviço oficial compatível.</div>
+</div></div>
+<script>
+const EXPENSES=['Cartão de crédito','Carro','Alimentação','Parcelas de compras','Moradia','Água e luz','Internet e telefone','Saúde e farmácia','Lazer e passeios','Assinaturas','Pets','Impostos e taxas','Outros'];
+const INCOMES=['Salário','Renda extra','13º salário','Férias','Reembolso','Outros'];
+
+const DESCRIPTION_OPTIONS={
+ 'Cartão de crédito':['Fatura do cartão','Compra no cartão','Pagamento da fatura'],
+ 'Carro':['Combustível','Gasolina','Etanol','Diesel','Troca de óleo','Manutenção','Pneus','Seguro do carro','IPVA','Licenciamento','Estacionamento','Pedágio','Lavagem'],
+ 'Alimentação':['Mercado','Supermercado','Açougue','Padaria','Feira','Restaurante','Lanche','Delivery'],
+ 'Parcelas de compras':['Geladeira','Televisão','Móveis','Celular','Eletrodomésticos','Compra parcelada'],
+ 'Moradia':['Aluguel','Prestação da casa','Material de construção','Móveis','Reforma'],
+ 'Água e luz':['Conta de água','Conta de luz','Gás'],
+ 'Internet e telefone':['Internet','Plano de celular','Telefone'],
+ 'Saúde e farmácia':['Farmácia','Consulta','Exame','Dentista','Plano de saúde'],
+ 'Lazer e passeios':['Cinema','Viagem','Passeio','Bar/restaurante','Assinatura de lazer'],
+ 'Assinaturas':['Netflix','YouTube','Spotify','Amazon Prime','Disney+'],
+ 'Pets':['Ração','Veterinário','Banho e tosa','Medicamentos'],
+ 'Impostos e taxas':['IPTU','IPVA','Taxas','Multas'],
+ 'Outros':['Outros gastos'],
+ 'Salário':['Salário Gabriel','Salário Joyce','Pagamento'],
+ 'Renda extra':['Serviço extra','Venda','Comissão','Freelance'],
+ '13º salário':['13º salário'],
+ 'Férias':['Férias','Abono de férias'],
+ 'Reembolso':['Reembolso'],
+ 'Outros':['Outra receita']
+};
+
+const COLORS=['#35d39a','#7aa7ff','#f5c66b','#bb91ff','#ff7185','#52c6d8','#f29d65','#9da9bd','#d4e06c','#df8fc6'];
+let currentUser='Gabriel';
+let entries=JSON.parse(localStorage.getItem('nvf_entries')||'[]');
+let profiles=JSON.parse(localStorage.getItem('nvf_profiles')||'{}');
+let notifications=JSON.parse(localStorage.getItem('nvf_notifications')||'[]');
+let notificationPrefs=JSON.parse(localStorage.getItem('nvf_notification_prefs')||'{"income":true,"expense":true}');
+
+let budgets=JSON.parse(localStorage.getItem('nvf_budgets')||'{}');
+let bills=JSON.parse(localStorage.getItem('nvf_bills')||'[]');
+let creditCards=JSON.parse(localStorage.getItem('nvf_cards')||'[]');
+let goals=JSON.parse(localStorage.getItem('nvf_goals')||'[]');
+let savings=JSON.parse(localStorage.getItem('nvf_savings')||'[]');
+
+let pendingPhoto='';
+function profileFor(user){return profiles[user]||{name:user,password:'1234',photo:''}}
+function saveProfiles(){localStorage.setItem('nvf_profiles',JSON.stringify(profiles))}
+function saveNotifications(){localStorage.setItem('nvf_notifications',JSON.stringify(notifications))}
+function displayName(user){return profileFor(user).name||user}
+
+const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+function login(){let user=document.getElementById('username').value;if(document.getElementById('password').value!==profileFor(user).password){alert('Senha incorreta para este perfil.');return}currentUser=user;showApp()}
+function quickLogin(name){currentUser=name;document.getElementById('username').value=name;document.getElementById('password').value=profileFor(name).password;showApp()}
+function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('userTag').textContent='Olá, '+displayName(currentUser);document.getElementById('monthFilter').value=today().slice(0,7);refreshProfileUI();render();notifyDueBills()}
+function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden')}
+function openModal(type){document.getElementById('modal').classList.remove('hidden');document.getElementById('type').value=type;document.getElementById('date').value=today();document.getElementById('description').value='';document.getElementById('descriptionPreset').value='';document.getElementById('value').value='';document.getElementById('installment').value='';document.getElementById('person').value=currentUser;updateCategories()}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function updateCategories(){let t=document.getElementById('type').value;document.getElementById('modalTitle').textContent=t==='income'?'Adicionar receita':'Adicionar despesa';document.getElementById('installmentField').style.display=t==='income'?'none':'grid';document.getElementById('category').innerHTML=(t==='income'?INCOMES:EXPENSES).map(x=>`<option>${x}</option>`).join('');updateDescriptionOptions()}
+function updateDescriptionOptions(){let category=document.getElementById('category').value;let options=DESCRIPTION_OPTIONS[category]||[];let select=document.getElementById('descriptionPreset');select.innerHTML='<option value="">Escolha uma opção pronta...</option>'+options.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');select.value=''}
+function chooseDescriptionPreset(){let value=document.getElementById('descriptionPreset').value;if(value)document.getElementById('description').value=value}
+function saveTransaction(){let desc=document.getElementById('description').value.trim(),value=Number(document.getElementById('value').value),date=document.getElementById('date').value,type=document.getElementById('type').value;if(!desc||!value||value<=0||!date){alert('Preencha descrição, valor e data corretamente.');return}let entry={id:Date.now(),type,description:desc,value,category:document.getElementById('category').value,person:document.getElementById('person').value,date,installment:document.getElementById('installment').value.trim(),createdBy:currentUser};entries.push(entry);let other=currentUser==='Gabriel'?'Joyce':'Gabriel';if(notificationPrefs[type]){notifications.unshift({id:entry.id,createdBy:currentUser,type,description:desc,value,category:entry.category,date,readBy:{[currentUser]:true}});saveNotifications()}persist();closeModal();render();if(document.getElementById('budgetList'))renderBudgets()}
+function persist(){localStorage.setItem('nvf_entries',JSON.stringify(entries))}
+function selected(){let m=document.getElementById('monthFilter').value;return entries.filter(e=>e.date.slice(0,7)===m)}
+function render(){let data=selected(),inc=data.filter(e=>e.type==='income'),out=data.filter(e=>e.type==='expense'),sum=a=>a.reduce((s,e)=>s+e.value,0),income=sum(inc),expense=sum(out),balance=income-expense;document.getElementById('incomeTotal').textContent=fmt(income);document.getElementById('expenseTotal').textContent=fmt(expense);document.getElementById('balanceTotal').textContent=fmt(balance);document.getElementById('balanceTotal').className='amount '+(balance>=0?'green':'red');document.getElementById('savingRate').textContent=(income?Math.round(balance/income*100):0)+'%';document.getElementById('donutTotal').textContent=fmt(expense).replace(',00','');
+ let cats={};out.forEach(e=>cats[e.category]=(cats[e.category]||0)+e.value);let sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);renderInsights(out,expense);let total=expense,acc=0,stops=sorted.map((x,i)=>{let start=acc;acc+=total?x[1]/total*100:0;return `${COLORS[i%COLORS.length]} ${start}% ${acc}%`});document.getElementById('donut').style.background=sorted.length?'conic-gradient('+stops.join(',')+')':'#26334e';document.getElementById('legend').innerHTML=sorted.length?sorted.map(([name,val],i)=>`<div class="legend-row"><span class="legend-name"><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i>${name}</span><strong>${fmt(val)}</strong></div>`).join(''):'<div class="empty">Adicione despesas para ver o gráfico.</div>';
+ document.getElementById('bars').innerHTML=sorted.length?sorted.map(([name,val],i)=>`<div class="bar-row"><div class="bar-label"><span>${name}</span><strong>${fmt(val)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${val/total*100}%;background:${COLORS[i%COLORS.length]}"></div></div></div>`).join(''):'<div class="empty">Ainda não há despesas neste mês.</div>';
+ let by={Gabriel:0,Joyce:0,Casal:0};inc.forEach(e=>by[e.person]=(by[e.person]||0)+e.value);document.getElementById('people').innerHTML=['Gabriel','Joyce','Casal'].map((p,i)=>`<div class="bar-row"><div class="bar-label"><span>${p}</span><strong>${fmt(by[p]||0)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${income?(by[p]||0)/income*100:0}%;background:${COLORS[i]}"></div></div></div>`).join('');
+ let latest=[...data].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);document.getElementById('transactions').innerHTML=latest.length?latest.map(e=>`<tr><td><strong>${esc(e.description)}</strong>${e.installment?'<div class="small">'+esc(e.installment)+'</div>':''}<div class="small">${e.date.split('-').reverse().join('/')}</div></td><td><span class="pill">${esc(e.category)}</span></td><td>${esc(e.person)}</td><td class="${e.type==='income'?'green':'red'}">${e.type==='income'?'+':'−'} ${fmt(e.value)}<br><button class="danger" style="padding:4px 7px;font-size:10px;margin-top:5px" onclick="removeEntry(${e.id})">Excluir</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">Nenhum lançamento neste mês.</td></tr>'}
+
+
+function renderInsights(expenses,total){
+ let el=document.getElementById('spendingInsights');
+ if(!expenses.length||!total){el.innerHTML='<div class="empty">Adicione despesas para receber dicas personalizadas para o mês.</div>';return}
+ let cats={};expenses.forEach(e=>cats[e.category]=(cats[e.category]||0)+e.value);
+ let ranked=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ let top=ranked[0], share=Math.round(top[1]/total*100);
+ let tips=[];
+ if(top[0]==='Alimentação') tips.push('Planejem as compras da semana e comparem o preço por quilo/litro. Refeições planejadas ajudam a reduzir compras por impulso.');
+ else if(top[0]==='Carro') tips.push('Juntem abastecimentos, manutenção e gastos do carro para identificar o que é recorrente. Evitem adiar manutenção preventiva.');
+ else if(top[0]==='Cartão de crédito') tips.push('Confiram a fatura por compra e categoria. O cartão é uma forma de pagamento: evitem contar a fatura e cada compra como despesas separadas.');
+ else if(top[0]==='Parcelas de compras') tips.push('Anotem quantas parcelas ainda faltam e evitem assumir novas parcelas até liberar parte do orçamento.');
+ else if(top[0]==='Lazer e passeios') tips.push('Definam um limite mensal para lazer e priorizem programas que cabem nesse valor.');
+ else if(top[0]==='Assinaturas') tips.push('Revisem as assinaturas e cancelem serviços que quase não usam.');
+ else if(top[0]==='Moradia'||top[0]==='Água e luz') tips.push('Acompanhem o consumo e comparem as contas com os meses anteriores para encontrar aumentos fora do padrão.');
+ else tips.push('Revisem os maiores lançamentos desta categoria e vejam se algum gasto pode ser reduzido ou planejado melhor.');
+ if(ranked.length>1) tips.push('A segunda maior categoria é '+ranked[1][0]+'. Vale acompanhar as duas maiores despesas antes de tentar cortar gastos pequenos.');
+ let htmlOut='<div class="insight"><div class="small">Maior categoria de despesas</div><strong>'+esc(top[0])+' • '+fmt(top[1])+'</strong><div class="small">'+share+'% de todas as despesas deste mês</div></div><div class="insight-list">';
+ ranked.slice(0,3).forEach(([name,value],i)=>{htmlOut+='<div class="insight-item"><span>'+(i+1)+'. '+esc(name)+'</span><strong>'+fmt(value)+'</strong></div>'});
+ htmlOut+='</div><div class="insight-tip">💡 '+tips.join(' ')+'</div>';
+ let income=selected().filter(e=>e.type==='income').reduce((s,e)=>s+e.value,0);
+ if(income>0&&total>income) htmlOut+='<div class="insight-tip" style="color:var(--red)">Atenção: as despesas já passaram das receitas cadastradas neste mês.</div>';
+ else if(income>0&&total/income>=0.8) htmlOut+='<div class="insight-tip">Atenção: vocês já comprometeram '+Math.round(total/income*100)+'% das receitas cadastradas com despesas.</div>';
+ el.innerHTML=htmlOut;
+}
+
+function refreshProfileUI(){let p=profileFor(currentUser),initial=(p.name||currentUser).trim().charAt(0).toUpperCase();document.getElementById('profileNameDisplay').textContent=p.name||currentUser;let av=document.getElementById('profileAvatar'),hav=document.getElementById('headerAvatar');if(p.photo){av.innerHTML='';av.style.backgroundImage=`url("${p.photo}")`;av.style.backgroundSize='cover';av.style.backgroundPosition='center';hav.src=p.photo;hav.classList.remove('hidden')}else{av.style.backgroundImage='';av.textContent=initial;hav.removeAttribute('src');hav.alt=initial;hav.style.display='none'}document.getElementById('headerAvatar').style.display=p.photo?'inline-block':'none';updateNotificationBadge();renderRecentNotifications()}
+function openSettings(){let p=profileFor(currentUser);pendingPhoto=p.photo||'';document.getElementById('profileNameInput').value=p.name||currentUser;document.getElementById('settingsCurrentName').textContent=p.name||currentUser;document.getElementById('settingsAvatar').src=p.photo||'';document.getElementById('settingsAvatar').style.display=p.photo?'inline-block':'none';document.getElementById('newPassword').value='';document.getElementById('confirmPassword').value='';document.getElementById('photoInput').value='';document.getElementById('settingsModal').classList.remove('hidden')}
+function closeSettings(){document.getElementById('settingsModal').classList.add('hidden')}
+function previewPhoto(event){let file=event.target.files&&event.target.files[0];if(!file)return;if(file.size>1200000){alert('Escolha uma foto de até 1,2 MB para este protótipo.');event.target.value='';return}let reader=new FileReader();reader.onload=()=>{pendingPhoto=reader.result;document.getElementById('settingsAvatar').src=pendingPhoto;document.getElementById('settingsAvatar').style.display='inline-block'};reader.readAsDataURL(file)}
+function saveProfile(){let name=document.getElementById('profileNameInput').value.trim(),pass=document.getElementById('newPassword').value,confirmPass=document.getElementById('confirmPassword').value;if(!name){alert('Digite um nome para o perfil.');return}let p=profileFor(currentUser);if(pass&&pass.length<4){alert('A senha precisa ter pelo menos 4 caracteres.');return}if(pass!==confirmPass){alert('As senhas não coincidem.');return}profiles[currentUser]={name,password:pass||p.password,photo:pendingPhoto};saveProfiles();document.getElementById('userTag').textContent='Olá, '+name;refreshProfileUI();closeSettings();alert('Perfil atualizado neste navegador!')}
+function openNotifications(){document.getElementById('notifyIncome').checked=notificationPrefs.income!==false;document.getElementById('notifyExpense').checked=notificationPrefs.expense!==false;renderNotificationList();document.getElementById('notificationsModal').classList.remove('hidden')}
+function closeNotifications(){document.getElementById('notificationsModal').classList.add('hidden')}
+
+function enableBrowserNotifications(){
+ let status=document.getElementById('browserNotificationStatus');
+ if(!('Notification' in window)){status.textContent='Este navegador não oferece notificações.';return}
+ Notification.requestPermission().then(permission=>{
+  status.textContent=permission==='granted'?'Notificações do navegador ativadas neste aparelho.':'Permissão não concedida. Você pode liberar nas configurações do navegador.';
+  if(permission==='granted') new Notification('Nossa Vida Financeira',{body:'Avisos do navegador ativados neste aparelho.'});
+ });
+}
+
+function saveNotificationPrefs(){notificationPrefs={income:document.getElementById('notifyIncome').checked,expense:document.getElementById('notifyExpense').checked};localStorage.setItem('nvf_notification_prefs',JSON.stringify(notificationPrefs));alert('Preferências salvas neste navegador.')}
+function otherNotifications(){return notifications.filter(n=>n.createdBy!==currentUser)}
+function unreadCount(){return otherNotifications().filter(n=>!(n.readBy&&n.readBy[currentUser])).length}
+function updateNotificationBadge(){let count=unreadCount(),b=document.getElementById('notificationBadge');b.textContent=count;b.classList.toggle('hidden',count===0)}
+function renderNotificationList(){let list=otherNotifications(),el=document.getElementById('notificationList');el.innerHTML=list.length?list.map(n=>`<div class="activity"><div class="activity-icon">${n.type==='income'?'↙':'↗'}</div><div><strong>${esc(displayName(n.createdBy))} adicionou ${n.type==='income'?'uma receita':'uma despesa'}: ${esc(n.description)}</strong><div class="small">${esc(n.category)} • ${fmt(n.value)} • ${n.date.split('-').reverse().join('/')}</div></div></div>`).join(''):'<div class="empty">Nenhuma movimentação da outra pessoa por enquanto.</div>'}
+function renderRecentNotifications(){let list=otherNotifications().slice(0,3),el=document.getElementById('recentNotifications');el.innerHTML=list.length?list.map(n=>`<div class="activity"><div class="activity-icon">${n.type==='income'?'↙':'↗'}</div><div><strong>${esc(displayName(n.createdBy))}: ${n.type==='income'?'receita':'despesa'} • ${esc(n.description)}</strong><div class="small">${fmt(n.value)} • ${n.date.split('-').reverse().join('/')}</div></div></div>`).join(''):'<div class="empty">Os lançamentos da outra pessoa neste mesmo navegador aparecerão aqui.</div>'}
+function markNotificationsRead(){notifications=notifications.map(n=>n.createdBy!==currentUser?{...n,readBy:{...(n.readBy||{}),[currentUser]:true}}:n);saveNotifications();updateNotificationBadge();renderRecentNotifications();renderNotificationList()}
+
+
+function notifyDueBills(){if(!('Notification' in window)||Notification.permission!=='granted')return;let now=new Date();let soon=bills.filter(b=>!b.paid&&Math.ceil((new Date(b.date+'T12:00:00')-now)/86400000)<=2&&new Date(b.date+'T23:59:59')>=now);if(soon.length)new Notification('Contas próximas do vencimento',{body:soon.map(b=>b.name+' • '+fmt(b.value)).join(' | ')});}
+function saveFeatureData(){localStorage.setItem('nvf_budgets',JSON.stringify(budgets));localStorage.setItem('nvf_bills',JSON.stringify(bills));localStorage.setItem('nvf_cards',JSON.stringify(creditCards));localStorage.setItem('nvf_goals',JSON.stringify(goals));localStorage.setItem('nvf_savings',JSON.stringify(savings))}
+function showFinanceSection(name){
+ const el=document.getElementById('financeFeatureArea');let m=document.getElementById('monthFilter').value||today().slice(0,7);
+ if(name==='budget'){
+  let cats=EXPENSES.map(c=>`<option>${c}</option>`).join('');
+  el.innerHTML=`<h2>Orçamento e limites por categoria</h2><div class="settings-grid"><div class="field"><label>Categoria</label><select id="budgetCat">${cats}</select></div><div class="field"><label>Limite mensal (R$)</label><input id="budgetLimit" type="number" min="0" step="0.01" placeholder="Ex.: 800"></div></div><button class="primary" onclick="saveBudget()">Salvar limite</button><div id="budgetList" style="margin-top:14px"></div>`;renderBudgets();
+ }else if(name==='bills'){
+  el.innerHTML=`<h2>Contas a pagar</h2><div class="settings-grid"><div class="field"><label>Nome da conta</label><input id="billName" placeholder="Ex.: Internet"></div><div class="field"><label>Valor (R$)</label><input id="billValue" type="number" min="0.01" step="0.01"></div><div class="field"><label>Vencimento</label><input id="billDate" type="date" value="${today()}"></div><div class="field"><label>Categoria</label><select id="billCategory">${EXPENSES.map(c=>`<option>${c}</option>`).join('')}</select></div></div><button class="primary" onclick="addBill()">Adicionar conta</button><div id="billList" style="margin-top:14px"></div>`;
+  renderBills();
+ }else if(name==='cards'){
+  el.innerHTML=`<h2>Cartões de crédito</h2><div class="settings-grid"><div class="field"><label>Nome do cartão</label><input id="cardName" placeholder="Ex.: Nubank"></div><div class="field"><label>Limite total (R$)</label><input id="cardLimit" type="number" min="0" step="0.01"></div><div class="field"><label>Dia de fechamento</label><input id="cardClose" type="number" min="1" max="31" placeholder="Ex.: 20"></div><div class="field"><label>Dia de vencimento</label><input id="cardDue" type="number" min="1" max="31" placeholder="Ex.: 27"></div></div><button class="primary" onclick="addCard()">Cadastrar cartão</button><div id="cardList" style="margin-top:14px"></div><p class="small">O limite disponível é uma estimativa baseada nas compras registradas nesta versão. Cadastre compras como despesas e identifique o cartão na descrição.</p>`;
+  renderCards();
+ }else if(name==='goals'){
+  el.innerHTML=`<h2>Metas financeiras do casal</h2><div class="settings-grid"><div class="field"><label>Nome da meta</label><input id="goalName" placeholder="Ex.: Construção da casa"></div><div class="field"><label>Valor desejado (R$)</label><input id="goalTarget" type="number" min="1" step="0.01"></div><div class="field"><label>Valor já guardado (R$)</label><input id="goalSaved" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Prazo (opcional)</label><input id="goalDate" type="date"></div></div><button class="primary" onclick="addGoal()">Criar meta</button><div id="goalList" style="margin-top:14px"></div>`;
+  renderGoals();
+ }else if(name==='savings'){
+  el.innerHTML=`<h2>Cofrinhos e reservas</h2><p class="small">Cadastrem quantos cofrinhos e caixinhas quiserem. O rendimento é informado por vocês conforme aparece no aplicativo do banco; o site não consulta Mercado Pago ou Nubank automaticamente.</p><div class="settings-grid"><div class="field"><label>Nome do cofrinho</label><input id="savingName" placeholder="Ex.: Reserva da casa"></div><div class="field"><label>Banco</label><select id="savingBank"><option>Mercado Pago</option><option>Nubank</option><option>Outro</option></select></div><div class="field"><label>Valor depositado (R$)</label><input id="savingPrincipal" type="number" min="0" step="0.01" placeholder="0,00"></div><div class="field"><label>Rendimento acumulado (R$)</label><input id="savingYield" type="number" step="0.01" value="0" placeholder="0,00"></div></div><button class="primary" onclick="addSaving()">＋ Cadastrar cofrinho</button><div id="savingsSummary" style="margin:16px 0"></div><div id="savingsList"></div>`;renderSavings();
+ }else if(name==='calendar'){
+  el.innerHTML=`<h2>Calendário financeiro</h2><p class="small">Próximos vencimentos e lançamentos programados.</p><div id="calendarList"></div>`;renderCalendar();
+ }else if(name==='compare'){
+  let prev=new Date(m+'-01T12:00:00');prev.setMonth(prev.getMonth()-1);let pm=prev.toISOString().slice(0,7);
+  let totals=x=>{let a=entries.filter(e=>e.date.slice(0,7)===x);return {i:a.filter(e=>e.type==='income').reduce((s,e)=>s+e.value,0),o:a.filter(e=>e.type==='expense').reduce((s,e)=>s+e.value,0)}};
+  let a=totals(pm),b=totals(m),diff=(x,y)=>x-y,pc=(x,y)=>y?((x-y)/y*100):null;
+  el.innerHTML=`<h2>Comparação mensal</h2><p>Comparando <strong>${pm}</strong> com <strong>${m}</strong>.</p><div class="settings-grid"><div class="card"><div class="label">Despesas mês anterior</div><div class="amount red">${fmt(a.o)}</div></div><div class="card"><div class="label">Despesas mês atual</div><div class="amount red">${fmt(b.o)}</div></div><div class="card"><div class="label">Receitas mês anterior</div><div class="amount green">${fmt(a.i)}</div></div><div class="card"><div class="label">Receitas mês atual</div><div class="amount green">${fmt(b.i)}</div></div></div><div class="insight-tip">${b.o>a.o?'As despesas aumentaram ':b.o<a.o?'As despesas diminuíram ':'As despesas ficaram iguais '}${fmt(Math.abs(b.o-a.o))} em relação ao mês anterior.</div>`;
+ }else if(name==='installments'){
+  let rows=entries.filter(e=>e.type==='expense'&&e.installment);
+  el.innerHTML=`<h2>Compras parceladas</h2><p class="small">Lançamentos com informação preenchida no campo “Parcela”. Para acompanhar corretamente, use por exemplo “3/10 – geladeira”.</p><div class="table-wrap"><table><thead><tr><th>Compra</th><th>Informação da parcela</th><th>Valor</th><th>Data</th></tr></thead><tbody>${rows.length?rows.map(e=>`<tr><td>${esc(e.description)}</td><td>${esc(e.installment)}</td><td>${fmt(e.value)}</td><td>${e.date.split('-').reverse().join('/')}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Nenhuma compra parcelada cadastrada.</td></tr>'}</tbody></table></div>`;
+ }else if(name==='backup'){
+  el.innerHTML=`<h2>Relatórios e segurança dos dados</h2><div class="actions"><button class="primary" onclick="exportCSV()">Exportar Excel (CSV)</button><button class="secondary" onclick="window.print()">Salvar relatório em PDF</button><button class="secondary" onclick="downloadBackup()">Baixar backup completo</button><button class="secondary" onclick="document.getElementById('backupFile').click()">Restaurar backup</button><input id="backupFile" type="file" accept="application/json,.json" class="hidden" onchange="restoreBackup(event)"></div><p class="small">O CSV abre no Excel. Para PDF, escolha “Salvar como PDF” na tela de impressão. O backup JSON inclui lançamentos, perfis, notificações, orçamentos, contas, cartões, metas e cofrinhos.</p>`;
+ }
+}
+function saveBudget(){let c=document.getElementById('budgetCat').value,v=Number(document.getElementById('budgetLimit').value);if(!v||v<=0){alert('Informe um limite válido.');return}budgets[c]=v;saveFeatureData();renderBudgets()}
+function renderBudgets(){let el=document.getElementById('budgetList');if(!el)return;let month=document.getElementById('monthFilter').value;let html=Object.entries(budgets).map(([c,limit])=>{let spent=entries.filter(e=>e.type==='expense'&&e.category===c&&e.date.slice(0,7)===month).reduce((s,e)=>s+e.value,0),pct=limit?Math.min(100,spent/limit*100):0;return `<div class="bar-row"><div class="bar-label"><span>${esc(c)} • limite ${fmt(limit)}</span><strong>${fmt(spent)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${spent>limit?'var(--red)':'var(--green)'}"></div></div><div class="small">${spent>limit?'Limite ultrapassado em '+fmt(spent-limit):'Restam '+fmt(limit-spent)}</div><button class="danger" style="padding:5px 8px;font-size:11px;margin-top:5px" onclick="deleteBudget('${esc(c)}')">Excluir limite</button></div>`}).join('');el.innerHTML=html||'<div class="empty">Nenhum limite cadastrado.</div>'}
+function deleteBudget(c){delete budgets[c];saveFeatureData();renderBudgets()}
+function addBill(){let name=document.getElementById('billName').value.trim(),value=Number(document.getElementById('billValue').value),date=document.getElementById('billDate').value;if(!name||!value||!date){alert('Preencha nome, valor e vencimento.');return}bills.push({id:Date.now(),name,value,date,category:document.getElementById('billCategory').value,paid:false});saveFeatureData();renderBills()}
+function renderBills(){let el=document.getElementById('billList');if(!el)return;el.innerHTML=bills.sort((a,b)=>a.date.localeCompare(b.date)).map(b=>`<div class="activity"><div class="activity-icon">${b.paid?'✓':'⌛'}</div><div style="flex:1"><strong>${esc(b.name)} • ${fmt(b.value)}</strong><div class="small">Vence ${b.date.split('-').reverse().join('/')} • ${esc(b.category)} • ${b.paid?'Paga':'Pendente'}</div><button class="secondary" style="padding:5px 8px;font-size:11px;margin-top:6px" onclick="toggleBill(${b.id})">${b.paid?'Reabrir':'Marcar como paga'}</button> <button class="danger" style="padding:5px 8px;font-size:11px" onclick="deleteBill(${b.id})">Excluir</button></div></div>`).join('')||'<div class="empty">Nenhuma conta cadastrada.</div>'}
+function toggleBill(id){let b=bills.find(x=>x.id===id);if(b)b.paid=!b.paid;saveFeatureData();renderBills()}
+function deleteBill(id){bills=bills.filter(x=>x.id!==id);saveFeatureData();renderBills()}
+function addCard(){let name=document.getElementById('cardName').value.trim(),limit=Number(document.getElementById('cardLimit').value),close=Number(document.getElementById('cardClose').value),due=Number(document.getElementById('cardDue').value);if(!name||!limit||close<1||close>31||due<1||due>31){alert('Preencha nome, limite e dias de fechamento/vencimento.');return}creditCards.push({id:Date.now(),name,limit,close,due});saveFeatureData();renderCards()}
+function renderCards(){let el=document.getElementById('cardList');if(!el)return;el.innerHTML=creditCards.map(c=>{let used=entries.filter(e=>e.type==='expense'&&e.category==='Cartão de crédito'&&e.description.toLowerCase().includes(c.name.toLowerCase())).reduce((s,e)=>s+e.value,0);return `<div class="card" style="margin:10px 0"><strong>${esc(c.name)}</strong><div class="small">Fecha dia ${c.close} • Vence dia ${c.due}</div><div class="amount">${fmt(Math.max(0,c.limit-used))}</div><div class="small">Limite estimado disponível de ${fmt(c.limit)} • Compras identificadas: ${fmt(used)}</div><button class="danger" style="padding:5px 8px;font-size:11px;margin-top:8px" onclick="deleteCard(${c.id})">Excluir cartão</button></div>`}).join('')||'<div class="empty">Nenhum cartão cadastrado.</div>'}
+function deleteCard(id){creditCards=creditCards.filter(x=>x.id!==id);saveFeatureData();renderCards()}
+function addSaving(){let name=document.getElementById('savingName').value.trim(),bank=document.getElementById('savingBank').value,principal=Number(document.getElementById('savingPrincipal').value)||0,yieldValue=Number(document.getElementById('savingYield').value)||0;if(!name||principal<0||!Number.isFinite(yieldValue)){alert('Informe um nome e valores válidos.');return}savings.push({id:Date.now(),name,bank,principal,yieldValue,history:[{date:today(),action:'Cadastro',amount:principal}]});saveFeatureData();renderSavings();}
+function renderSavings(){let list=document.getElementById('savingsList'),summary=document.getElementById('savingsSummary');if(!list||!summary)return;let principal=savings.reduce((a,x)=>a+(Number(x.principal)||0),0),yieldTotal=savings.reduce((a,x)=>a+(Number(x.yieldValue)||0),0),total=principal+yieldTotal;summary.innerHTML=`<div class="settings-grid"><div class="card"><div class="label">Total guardado (com rendimento)</div><div class="amount green">${fmt(total)}</div></div><div class="card"><div class="label">Rendimento acumulado</div><div class="amount blue">${fmt(yieldTotal)}</div></div></div><div class="small">Principal depositado: ${fmt(principal)} • ${savings.length} cofrinho(s) cadastrado(s)</div>`;list.innerHTML=savings.map(x=>`<div class="card" style="margin:10px 0"><div class="panel-head"><div><strong>${esc(x.name)}</strong><div class="small">${esc(x.bank)}</div></div><button class="danger" style="padding:6px 9px;font-size:11px" onclick="deleteSaving(${x.id})">Excluir</button></div><div class="settings-grid"><div><div class="small">Valor depositado</div><strong>${fmt(Number(x.principal)||0)}</strong></div><div><div class="small">Rendimento acumulado</div><strong class="blue">${fmt(Number(x.yieldValue)||0)}</strong></div></div><div class="amount green">${fmt((Number(x.principal)||0)+(Number(x.yieldValue)||0))}</div><div class="small">Saldo estimado incluindo rendimento</div><div class="settings-grid" style="margin-top:10px"><div class="field"><label>Adicionar/retirar depósito (R$)</label><input id="savingMove${x.id}" type="number" step="0.01" placeholder="Use positivo para depósito e negativo para retirada"></div><div class="field"><label>Atualizar rendimento acumulado (R$)</label><input id="savingYieldEdit${x.id}" type="number" step="0.01" value="${Number(x.yieldValue)||0}"></div></div><button class="secondary" onclick="updateSaving(${x.id})">Salvar atualização</button></div>`).join('')||'<div class="empty">Nenhum cofrinho cadastrado ainda.</div>';}
+function updateSaving(id){let x=savings.find(a=>a.id===id);if(!x)return;let move=Number(document.getElementById('savingMove'+id).value)||0,y=Number(document.getElementById('savingYieldEdit'+id).value);if(!Number.isFinite(y)||x.principal+move<0){alert('Confira os valores. A retirada não pode deixar o valor depositado negativo.');return}x.principal+=move;x.yieldValue=y;x.history=x.history||[];if(move)x.history.push({date:today(),action:move>0?'Depósito':'Retirada',amount:Math.abs(move)});saveFeatureData();renderSavings();}
+function deleteSaving(id){if(confirm('Excluir este cofrinho?')){savings=savings.filter(x=>x.id!==id);saveFeatureData();renderSavings()}}
+
+function addGoal(){let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),saved=Number(document.getElementById('goalSaved').value)||0;if(!name||target<=0||saved<0){alert('Preencha nome e valor desejado.');return}goals.push({id:Date.now(),name,target,saved,date:document.getElementById('goalDate').value});saveFeatureData();renderGoals()}
+function renderGoals(){let el=document.getElementById('goalList');if(!el)return;el.innerHTML=goals.map(g=>{let pct=Math.min(100,g.saved/g.target*100);return `<div class="card" style="margin:10px 0"><strong>${esc(g.name)}</strong><div class="bar-track" style="margin:10px 0"><div class="bar-fill" style="width:${pct}%"></div></div><div class="bar-label"><span>${fmt(g.saved)} guardados</span><strong>${Math.round(pct)}% de ${fmt(g.target)}</strong></div><div class="small">${g.date?'Prazo: '+g.date.split('-').reverse().join('/'):'Sem prazo definido'} • Faltam ${fmt(Math.max(0,g.target-g.saved))}</div><button class="secondary" style="padding:5px 8px;font-size:11px;margin-top:7px" onclick="addGoalAmount(${g.id})">Adicionar valor guardado</button> <button class="danger" style="padding:5px 8px;font-size:11px" onclick="deleteGoal(${g.id})">Excluir</button></div>`}).join('')||'<div class="empty">Nenhuma meta criada.</div>'}
+function addGoalAmount(id){let g=goals.find(x=>x.id===id);if(!g)return;let n=Number(prompt('Quanto deseja adicionar ao valor guardado?'));if(n>0){g.saved+=n;saveFeatureData();renderGoals()}}
+function deleteGoal(id){goals=goals.filter(x=>x.id!==id);saveFeatureData();renderGoals()}
+function renderCalendar(){let el=document.getElementById('calendarList');if(!el)return;let items=[...bills.filter(b=>!b.paid).map(b=>({date:b.date,title:'Conta: '+b.name,value:b.value})),...entries.map(e=>({date:e.date,title:(e.type==='income'?'Receita: ':'Despesa: ')+e.description,value:e.value}))].sort((a,b)=>a.date.localeCompare(b.date));el.innerHTML=items.length?items.map(x=>`<div class="activity"><div class="activity-icon">📅</div><div><strong>${x.date.split('-').reverse().join('/')} • ${esc(x.title)}</strong><div class="small">${fmt(x.value)}</div></div></div>`).join(''):'<div class="empty">Sem eventos financeiros cadastrados.</div>'}
+function exportCSV(){let rows=[['Data','Tipo','Descrição','Categoria','Responsável','Valor','Parcela'],...entries.map(e=>[e.date,e.type,e.description,e.category,e.person,e.value,e.installment||''])];let csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='relatorio_financeiro.csv';a.click();URL.revokeObjectURL(a.href)}
+function downloadBackup(){let data={entries,profiles,notifications,notificationPrefs,budgets,bills,creditCards,goals,savings,createdAt:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='backup_nossa_vida_financeira.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(event){let file=event.target.files&&event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.entries))throw new Error();entries=d.entries;profiles=d.profiles||{};notifications=d.notifications||[];notificationPrefs=d.notificationPrefs||{income:true,expense:true};budgets=d.budgets||{};bills=d.bills||[];creditCards=d.creditCards||[];goals=d.goals||[];savings=d.savings||[];persist();saveProfiles();saveNotifications();saveFeatureData();alert('Backup restaurado neste navegador.');render()}catch(e){alert('Arquivo de backup inválido.')} };reader.readAsText(file)}
+
+function removeEntry(id){if(confirm('Excluir este lançamento?')){entries=entries.filter(e=>e.id!==id);persist();render()}}
+function clearMonth(){let m=document.getElementById('monthFilter').value;if(confirm('Excluir todos os lançamentos de '+m+'?')){entries=entries.filter(e=>e.date.slice(0,7)!==m);persist();render()}}
+function initLoginNames(){let sel=document.getElementById('username');[...sel.options].forEach(o=>o.textContent=displayName(o.value))}
+initLoginNames();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
